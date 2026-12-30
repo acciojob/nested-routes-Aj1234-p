@@ -1,21 +1,17 @@
-import { BrowserRouter,Routes,Route } from "react-router-dom";
-import Home from './Home';
-import Category from './Category';
-import CategoryPage from "./CategoryPage";
-function App(){
-   return(
+import { Link, Outlet } from 'react-router-dom';
+const categories = ["Grooming","Shirt","Trousers","Jewellery"];
+function Category(){
+  return(
     <>
-     <ul>
-       <BrowserRouter>
-            <Home/>
-          <Routes>
-            <Route path="/women" element={<Category></Category>}>
-                 <Route path=":category" element={<CategoryPage></CategoryPage>}/>
-             </Route>
-          </Routes>
-       </BrowserRouter>
-     </ul>
+      <ul>
+        {categories.map((c)=>(
+          <li key={c}>
+             <Link to={`/women/${c.toLowerCase()}`}>{c}</Link>  
+          </li>
+        ))}
+      </ul>
+       <Outlet/>
     </>
-   )
+  )
 }
-export default App; 
+export default Category;
